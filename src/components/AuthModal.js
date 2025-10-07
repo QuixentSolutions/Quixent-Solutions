@@ -1,25 +1,27 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import axios from 'axios';
-import './AuthModal.css';
-import logo from './quixent_updated_logo.png';
-import countries from '../data/countries.json';
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import axios from "axios";
+import "./AuthModal.css";
+import logo from "./quixent_updated_logo.png";
+import countries from "../data/countries.json";
 
 // Custom phone input component with searchable dropdown
 const PhoneInput = ({ value, onChange, name, placeholder }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const dropdownRef = useRef(null);
   const inputRef = useRef(null);
-  
+
   // Set default country to India
-  const defaultCountry = countries.find(country => country.code === 'IN') || countries[0];
+  const defaultCountry =
+    countries.find((country) => country.code === "IN") || countries[0];
   const [selectedCountry, setSelectedCountry] = useState(defaultCountry);
-  
+
   // Filter countries based on search term
-  const filteredCountries = countries.filter(country => 
-    country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    country.dial_code.includes(searchTerm)
+  const filteredCountries = countries.filter(
+    (country) =>
+      country.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      country.dial_code.includes(searchTerm)
   );
 
   // Handle click outside to close dropdown
@@ -29,26 +31,26 @@ const PhoneInput = ({ value, onChange, name, placeholder }) => {
         setIsOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
   const handlePhoneChange = (e) => {
-    const phoneNumber = e.target.value.replace(/\D/g, ''); // Remove non-digits
+    const phoneNumber = e.target.value.replace(/\D/g, ""); // Remove non-digits
     onChange({
       target: {
         name: name,
-        value: phoneNumber
-      }
+        value: phoneNumber,
+      },
     });
   };
 
   const handleCountrySelect = (country) => {
     setSelectedCountry(country);
     setIsOpen(false);
-    setSearchTerm('');
+    setSearchTerm("");
     if (inputRef.current) {
       inputRef.current.focus();
     }
@@ -57,10 +59,7 @@ const PhoneInput = ({ value, onChange, name, placeholder }) => {
   return (
     <div className="phone-input-container">
       <div className="phone-input-wrapper">
-        <div 
-          className="country-selector" 
-          onClick={() => setIsOpen(!isOpen)}
-        >
+        <div className="country-selector" onClick={() => setIsOpen(!isOpen)}>
           <span className="country-flag">{selectedCountry.flag}</span>
           <span className="country-code">{selectedCountry.dial_code}</span>
           <span className="dropdown-arrow">▼</span>
@@ -75,7 +74,7 @@ const PhoneInput = ({ value, onChange, name, placeholder }) => {
           className="phone-number-input"
         />
       </div>
-      
+
       {isOpen && (
         <div className="country-dropdown" ref={dropdownRef}>
           <div className="search-container">
@@ -92,7 +91,9 @@ const PhoneInput = ({ value, onChange, name, placeholder }) => {
             {filteredCountries.map((country) => (
               <div
                 key={country.code}
-                className={`country-item ${selectedCountry.code === country.code ? 'selected' : ''}`}
+                className={`country-item ${
+                  selectedCountry.code === country.code ? "selected" : ""
+                }`}
                 onClick={() => handleCountrySelect(country)}
               >
                 <span className="country-flag">{country.flag}</span>
@@ -110,61 +111,64 @@ const PhoneInput = ({ value, onChange, name, placeholder }) => {
   );
 };
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
 
 const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
   const [isLogin, setIsLogin] = useState(true);
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
   const [showPasswordPopup, setShowPasswordPopup] = useState(false);
-  const [generatedPassword, setGeneratedPassword] = useState('');
+  const [generatedPassword, setGeneratedPassword] = useState("");
   const passwordInputRef = useRef(null);
   const [formData, setFormData] = useState({
-    username: '',
-    email: '',
-    countryCode: '+91', // Default to India
-    phone: '',
-    password: '',
-    confirmPassword: ''
+    username: "",
+    email: "",
+    countryCode: "+91", // Default to India
+    phone: "",
+    password: "",
+    confirmPassword: "",
   });
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    
-    setFormData(prev => ({
+
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleForgotPassword = async (e) => {
     e.preventDefault();
-    setError('');
-    setSuccessMessage('');
-    
+    setError("");
+    setSuccessMessage("");
+
     if (!formData.email) {
-      setError('Please enter your email address');
+      setError("Please enter your email address");
       return;
     }
 
     setIsLoading(true);
 
     try {
-      const response = await axios.post(`${API_URL}/auth/forgot-password`, {
-        email: formData.email
+      await axios.post(`${API_URL}/auth/forgot-password`, {
+        email: formData.email,
       });
-      
-      setSuccessMessage('Password reset link sent to your email. Please check your inbox.');
+
+      setSuccessMessage(
+        "Password reset link sent to your email. Please check your inbox."
+      );
       // Clear the email field
-      setFormData(prev => ({ ...prev, email: '' }));
+      setFormData((prev) => ({ ...prev, email: "" }));
     } catch (err) {
-      console.error('Forgot password error:', err);
-      const errorMessage = err.response?.data?.message || 
-                         err.response?.data?.error || 
-                         err.message || 
-                         'Failed to send reset email. Please try again.';
+      console.error("Forgot password error:", err);
+      const errorMessage =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.message ||
+        "Failed to send reset email. Please try again.";
       setError(errorMessage);
     } finally {
       setIsLoading(false);
@@ -173,17 +177,17 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setSuccessMessage('');
-    
+    setError("");
+    setSuccessMessage("");
+
     // Basic validation
     if (!isLogin) {
       if (formData.password !== formData.confirmPassword) {
-        setError('Passwords do not match');
+        setError("Passwords do not match");
         return;
       }
       if (formData.password.length < 6) {
-        setError('Password must be at least 6 characters long');
+        setError("Password must be at least 6 characters long");
         return;
       }
     }
@@ -195,28 +199,32 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
         // Handle login
         const response = await axios.post(`${API_URL}/auth/login`, {
           email: formData.email,
-          password: formData.password
+          password: formData.password,
         });
-        
+
         const { token, data: user } = response.data;
-        localStorage.setItem('token', token);
+        localStorage.setItem("token", token);
         onAuthSuccess(user);
       } else {
         // First register the user
-        const response = await axios.post(`${API_URL}/auth/register`, {
-          username: formData.username,
-          email: formData.email,
-          phone: formData.phone || '',
-          password: formData.password
-        }, {
-          validateStatus: function (status) {
-            return status < 500; // Reject only if status is greater than or equal to 500
+        const response = await axios.post(
+          `${API_URL}/auth/register`,
+          {
+            username: formData.username,
+            email: formData.email,
+            phone: formData.phone || "",
+            password: formData.password,
+          },
+          {
+            validateStatus: function (status) {
+              return status < 500; // Reject only if status is greater than or equal to 500
+            },
           }
-        });
+        );
 
         // Check for error response
         if (response.data && !response.data.success) {
-          throw new Error(response.data.message || 'Registration failed');
+          throw new Error(response.data.message || "Registration failed");
         }
 
         // Show the message from server (includes email status)
@@ -225,27 +233,28 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
         // Reset form and switch to login
         setIsLogin(true);
         setFormData({
-          username: '',
-          email: '',
-          phone: '',
-          password: '',
-          confirmPassword: ''
+          username: "",
+          email: "",
+          phone: "",
+          password: "",
+          confirmPassword: "",
         });
       }
     } catch (err) {
-      console.error('Authentication error:', err);
+      console.error("Authentication error:", err);
       // Extract the error message from the response or use the error message
-      const errorMessage = err.response?.data?.message || 
-                         err.response?.data?.error || 
-                         err.message || 
-                         'An error occurred. Please try again.';
-      
+      const errorMessage =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.message ||
+        "An error occurred. Please try again.";
+
       // Display the error message to the user
       setError(errorMessage);
-      
+
       // If it's a validation error, log the full error for debugging
       if (err.response?.status === 400) {
-        console.error('Validation error details:', err.response.data);
+        console.error("Validation error details:", err.response.data);
       }
     } finally {
       setIsLoading(false);
@@ -254,8 +263,9 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
 
   const generatePassword = useCallback(() => {
     const length = 12;
-    const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]\\:;\"<>,.?/=';
-    let password = '';
+    const charset =
+      'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]\\:;"<>,.?/=';
+    let password = "";
     for (let i = 0; i < length; i++) {
       const randomIndex = Math.floor(Math.random() * charset.length);
       password += charset[randomIndex];
@@ -263,19 +273,22 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     return password;
   }, []);
 
-  const handleGeneratePassword = useCallback((e) => {
-    e.preventDefault();
-    const newPassword = generatePassword();
-    setGeneratedPassword(newPassword);
-    setShowPasswordPopup(true);
-  }, [generatePassword]);
+  const handleGeneratePassword = useCallback(
+    (e) => {
+      e.preventDefault();
+      const newPassword = generatePassword();
+      setGeneratedPassword(newPassword);
+      setShowPasswordPopup(true);
+    },
+    [generatePassword]
+  );
 
   const handleUsePassword = useCallback(() => {
     setShowPasswordPopup(false);
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       password: generatedPassword,
-      confirmPassword: generatedPassword
+      confirmPassword: generatedPassword,
     }));
     if (passwordInputRef.current) {
       passwordInputRef.current.focus();
@@ -285,10 +298,10 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
   const regeneratePassword = useCallback(() => {
     const newPassword = generatePassword();
     setGeneratedPassword(newPassword);
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       password: newPassword,
-      confirmPassword: newPassword
+      confirmPassword: newPassword,
     }));
   }, [generatePassword]);
 
@@ -296,15 +309,15 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     e.preventDefault();
     setIsLogin(!isLogin);
     setIsForgotPassword(false);
-    setError('');
-    setSuccessMessage('');
+    setError("");
+    setSuccessMessage("");
     setShowPasswordPopup(false);
     setFormData({
-      username: '',
-      email: '',
-      phone: '',
-      password: '',
-      confirmPassword: ''
+      username: "",
+      email: "",
+      phone: "",
+      password: "",
+      confirmPassword: "",
     });
   };
 
@@ -312,12 +325,12 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     e.preventDefault();
     setIsForgotPassword(true);
     setIsLogin(false);
-    setError('');
-    setSuccessMessage('');
-    setFormData(prev => ({
+    setError("");
+    setSuccessMessage("");
+    setFormData((prev) => ({
       ...prev,
-      password: '',
-      confirmPassword: ''
+      password: "",
+      confirmPassword: "",
     }));
   };
 
@@ -325,14 +338,14 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     e.preventDefault();
     setIsForgotPassword(false);
     setIsLogin(true);
-    setError('');
-    setSuccessMessage('');
+    setError("");
+    setSuccessMessage("");
     setFormData({
-      username: '',
-      email: '',
-      phone: '',
-      password: '',
-      confirmPassword: ''
+      username: "",
+      email: "",
+      phone: "",
+      password: "",
+      confirmPassword: "",
     });
   };
 
@@ -341,13 +354,17 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     if (!isOpen) return;
     try {
       const params = new URLSearchParams(window.location.search);
-      const emailFromUrl = params.get('email');
+      const emailFromUrl = params.get("email");
       if (emailFromUrl) {
-        setFormData(prev => ({ ...prev, email: emailFromUrl }));
+        setFormData((prev) => ({ ...prev, email: emailFromUrl }));
         // Optionally clean the email param from URL to avoid keeping PII in address bar
         const url = new URL(window.location.href);
-        url.searchParams.delete('email');
-        window.history.replaceState({}, document.title, url.pathname + url.search);
+        url.searchParams.delete("email");
+        window.history.replaceState(
+          {},
+          document.title,
+          url.pathname + url.search
+        );
       }
     } catch (_) {}
   }, [isOpen]);
@@ -356,9 +373,9 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
 
   return (
     <div className="auth-modal-overlay" onClick={onClose}>
-      <motion.div 
+      <motion.div
         className="auth-modal"
-        onClick={e => e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -50 }}
@@ -369,24 +386,21 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
               <h3>Secure Password Generated</h3>
               <div className="generated-password">
                 {generatedPassword}
-                <button 
+                <button
                   className="copy-password-btn"
                   onClick={() => {
                     navigator.clipboard.writeText(generatedPassword);
-                    alert('Password copied to clipboard!');
+                    alert("Password copied to clipboard!");
                   }}
                 >
                   Copy
                 </button>
               </div>
               <div className="password-popup-actions">
-                <button 
-                  className="regenerate-btn"
-                  onClick={regeneratePassword}
-                >
+                <button className="regenerate-btn" onClick={regeneratePassword}>
                   Regenerate
                 </button>
-                <button 
+                <button
                   className="use-password-btn"
                   onClick={handleUsePassword}
                 >
@@ -396,23 +410,32 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
             </div>
           </div>
         )}
-        <button className="close-button" onClick={onClose}>&times;</button>
-        
+        <button className="close-button" onClick={onClose}>
+          &times;
+        </button>
+
         <div className="auth-header">
           <img src={logo} alt="Quixent Logo" className="auth-logo" />
           <h2>
-            {isForgotPassword ? 'Reset Password' : (isLogin ? 'Welcome Back' : 'Create Account')}
+            {isForgotPassword
+              ? "Reset Password"
+              : isLogin
+              ? "Welcome Back"
+              : "Create Account"}
           </h2>
           <p className="auth-subtitle">
-            {isForgotPassword 
-              ? 'Enter your email to receive a password reset link' 
-              : (isLogin ? 'Login to access your account' : 'Create an account to get started')
-            }
+            {isForgotPassword
+              ? "Enter your email to receive a password reset link"
+              : isLogin
+              ? "Login to access your account"
+              : "Create an account to get started"}
           </p>
         </div>
 
         {error && <div className="error-message">{error}</div>}
-        {successMessage && <div className="success-message">{successMessage}</div>}
+        {successMessage && (
+          <div className="success-message">{successMessage}</div>
+        )}
 
         {isForgotPassword ? (
           // Forgot Password Form
@@ -427,18 +450,18 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 required
               />
             </div>
-            
-            <button 
-              type="submit" 
-              className={`auth-submit-btn ${isLoading ? 'loading' : ''}`}
+
+            <button
+              type="submit"
+              className={`auth-submit-btn ${isLoading ? "loading" : ""}`}
               disabled={isLoading}
             >
-              {isLoading ? 'Sending...' : 'Send Reset Link'}
+              {isLoading ? "Sending..." : "Send Reset Link"}
             </button>
-            
+
             <div className="auth-footer">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="switch-mode-btn"
                 onClick={handleBackToLogin}
                 disabled={isLoading}
@@ -464,7 +487,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <input
                       type="email"
@@ -475,7 +498,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <PhoneInput
                       name="phone"
@@ -484,7 +507,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       placeholder="Phone Number"
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <input
                       ref={passwordInputRef}
@@ -496,8 +519,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       required
                     />
                     <div className="password-helper">
-                      <button 
-                        type="button" 
+                      <button
+                        type="button"
                         className="generate-password-link"
                         onClick={handleGeneratePassword}
                       >
@@ -505,7 +528,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       </button>
                     </div>
                   </div>
-                  
+
                   <div className="form-group">
                     <input
                       type="password"
@@ -530,7 +553,7 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       required
                     />
                   </div>
-                  
+
                   <div className="form-group">
                     <input
                       type="password"
@@ -541,10 +564,10 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                       required
                     />
                   </div>
-                  
+
                   {/* Forgot Password Link */}
                   <div className="forgot-password">
-                    <button 
+                    <button
                       type="button"
                       className="forgot-password-link"
                       onClick={handleForgotPasswordClick}
@@ -556,12 +579,12 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
                 </>
               )}
 
-              <button 
-                type="submit" 
-                className={`auth-submit-btn ${isLoading ? 'loading' : ''}`}
+              <button
+                type="submit"
+                className={`auth-submit-btn ${isLoading ? "loading" : ""}`}
                 disabled={isLoading}
               >
-                {isLoading ? 'Processing...' : (isLogin ? 'Login' : 'Sign Up')}
+                {isLoading ? "Processing..." : isLogin ? "Login" : "Sign Up"}
               </button>
             </AnimatePresence>
           </form>
@@ -569,14 +592,14 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
 
         {!isForgotPassword && (
           <div className="auth-footer">
-            {isLogin ? "Don't have an account? " : 'Already have an account? '}
-            <button 
-              type="button" 
+            {isLogin ? "Don't have an account? " : "Already have an account? "}
+            <button
+              type="button"
               className="switch-mode-btn"
               onClick={switchMode}
               disabled={isLoading}
             >
-              {isLogin ? 'Sign Up' : 'Sign In'}
+              {isLogin ? "Sign Up" : "Sign In"}
             </button>
           </div>
         )}

@@ -11,10 +11,6 @@ import "./App.css";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import Recruitment from "./components/Recruitment";
 // import Projects from "./components/Projects";
-import RajaraniMichiganDetail from "./components/RajaraniMichiganDetail";
-import ConfirmSlotDetail from "./components/ConfirmSlotDetail";
-import SwamyTravelsDetail from "./components/SamyTravelsDetail";
-import ResetPassword from "./components/ResetPassword";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -52,16 +48,6 @@ function App() {
               <Footer />
             </>
           }
-        />
-        <Route
-          path="/projects/rajarani-michigan"
-          element={<RajaraniMichiganDetail />}
-        />
-        <Route path="/projects/confirm-slot" element={<ConfirmSlotDetail />} />
-        <Route path="/swamy-travels" element={<SwamyTravelsDetail />} />
-        <Route
-          path="/reset-password/:userId/:token"
-          element={<ResetPassword />}
         />
       </Routes>
     </Router>

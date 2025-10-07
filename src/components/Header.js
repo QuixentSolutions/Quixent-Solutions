@@ -13,6 +13,7 @@ function Header() {
 
   // Check authentication status on component mount
   useEffect(() => {
+    console.log(authMode);
     const token = localStorage.getItem("token");
     if (token) {
       setIsUserAuthenticated(true);
@@ -81,12 +82,12 @@ function Header() {
     setIsNavOpen(false);
   };
 
-  const openAuthModal = (mode, e) => {
-    if (e) e.preventDefault();
-    setAuthMode(mode);
-    setIsAuthModalOpen(true);
-    closeNav();
-  };
+  // const openAuthModal = (mode, e) => {
+  //   if (e) e.preventDefault();
+  //   setAuthMode(mode);
+  //   setIsAuthModalOpen(true);
+  //   closeNav();
+  // };
 
   const handleAuthSuccess = (user) => {
     setIsAuthModalOpen(false);
