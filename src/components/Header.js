@@ -8,12 +8,11 @@ function Header() {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [showProductModal, setShowProductModal] = useState(false);
-  const [authMode, setAuthMode] = useState("login");
+  // const [authMode, setAuthMode] = useState("login");
   const [isUserAuthenticated, setIsUserAuthenticated] = useState(false);
 
   // Check authentication status on component mount
   useEffect(() => {
-    console.log(authMode);
     const token = localStorage.getItem("token");
     if (token) {
       setIsUserAuthenticated(true);
@@ -42,7 +41,7 @@ function Header() {
         );
       } else if (auth === "login" || !!email) {
         // Direct auth request
-        setAuthMode("login");
+        // setAuthMode("login");
         setIsAuthModalOpen(true);
         // Clean URL params
         const url = new URL(window.location.href);
@@ -102,7 +101,7 @@ function Header() {
 
   const handleAuthRequest = (mode) => {
     setShowProductModal(false);
-    setAuthMode(mode);
+    // setAuthMode(mode);
     setIsAuthModalOpen(true);
   };
 
