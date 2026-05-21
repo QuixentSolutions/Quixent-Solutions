@@ -6,3 +6,4 @@ https://steelconnect.quixentsolutions.com/*  http://13.204.96.6:3001/:splat  200
 https://taxdesk.quixentsolutions.com/*  http://13.204.96.6:3000/:splat  200!
 https://taxdesk-admin.quixentsolutions.com/*  http://13.204.96.6:5001/:splat  200!
 https://taxdesk-api-invoice.quixentsolutions.com/*  http://13.204.96.6:8001/:splat  200!
+https://api.quixentsolutions.com/*  http://13.204.96.6:8000/:splat  200!
