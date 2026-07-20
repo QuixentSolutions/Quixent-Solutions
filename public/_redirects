@@ -1,9 +1,9 @@
 # Serve app for the main domain
 https://quixentsolutions.com/*    /index.html   200
 
-# EC2 API (NEW)
+# Azure VM API (NEW)
 https://steelconnect.quixentsolutions.com/*  http://13.204.96.6:3001/:splat  200!
-https://taxdesk.quixentsolutions.com/*  http://13.207.249.28:3000/:splat  200!
-https://taxdesk-admin.quixentsolutions.com/*  http://13.207.249.28:5001/:splat  200!
-https://taxdesk-api-invoice.quixentsolutions.com/*  http://13.204.96.6:8001/:splat  200!
+https://equal-balance.quixentsolutions.com/*  http://4.188.1.140:3000/:splat  200!
+https://equal-balance-admin.quixentsolutions.com/*  http://4.188.1.140:5001/:splat  200!
+https://equal-balance-api-invoice.quixentsolutions.com/*  http://4.188.1.140:8001/:splat  200!
 https://api.quixentsolutions.com/*  http://13.204.96.6:8000/:splat  200!
