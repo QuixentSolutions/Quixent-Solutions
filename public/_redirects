@@ -8,3 +8,6 @@ https://equal-balance-admin.quixentsolutions.com/*  http://4.188.1.140:5001/:spl
 https://equal-balance-api-invoice.quixentsolutions.com/*  http://4.188.1.140:8001/:splat  200!
 https://api.quixentsolutions.com/*  http://98.70.48.184:8000/:splat  200!
 
+https://nty.api.quixentsolutions.com/* http://98.70.48.184:6001/:splat  200!
+https://nty.ui.quixentsolutions.com/* http://98.70.48.184:6002/:splat  200!
+
