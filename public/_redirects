@@ -3,6 +3,8 @@ https://quixentsolutions.com/*    /index.html   200
 
 # Azure VM API (NEW)
 https://steelconnect.quixentsolutions.com/*  http://98.70.48.184:3001/:splat  200!
+
+https://equalbalance.quixentsolutions.com/*  http://4.188.1.140:5002/:splat  200!
 https://equal-balance.quixentsolutions.com/*  http://4.188.1.140:3000/:splat  200!
 https://equal-balance-admin.quixentsolutions.com/*  http://4.188.1.140:5001/:splat  200!
 https://equal-balance-api-invoice.quixentsolutions.com/*  http://4.188.1.140:8001/:splat  200!
