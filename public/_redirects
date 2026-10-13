@@ -18,3 +18,5 @@ https://billing.quixentsolutions.com/* http://98.70.48.184:6002/:splat  200!
 
 https://ads-api.quixentsolutions.com/* http://98.70.48.184:4000/:splat  200!
 https://ads.quixentsolutions.com/* http://98.70.48.184:4001/:splat  200!
+
+https://stride-admin.quixentsolutions.com/* http://98.70.48.184:4002/:splat  200!
