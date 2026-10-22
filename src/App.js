@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
@@ -13,9 +14,25 @@ import Recruitment from "./components/Recruitment";
 // import Projects from "./components/Projects";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+function ScrollToHash() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    // Wait a tick so the target section has mounted before we scroll to it.
+    const id = setTimeout(() => {
+      document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+    }, 0);
+    return () => clearTimeout(id);
+  }, [hash]);
+
+  return null;
+}
+
 function App() {
   return (
     <Router>
+      <ScrollToHash />
       <Header />
       <Routes>
         <Route
