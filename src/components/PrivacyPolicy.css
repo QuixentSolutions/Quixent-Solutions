@@ -38,6 +38,27 @@
   margin-bottom: 30px;
 }
 
+.privacy-content h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #064670;
+  max-width: 1200px;
+  margin: 10px auto 15px;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .privacy-content h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .privacy-content h2 {
+    font-size: 20px;
+  }
+}
+
 .privacy-content p {
   font-size: 20px;
   color: #6c757d;
