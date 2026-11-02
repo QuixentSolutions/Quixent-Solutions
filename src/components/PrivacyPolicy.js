@@ -36,6 +36,30 @@ function PrivacyPolicy() {
           We collect information that you provide directly when you register, subscribe, or contact us. This may include your name, email address, and phone number. Additionally, we gather data such as your IP address, browser type, and the pages you visit to improve our services. We also use cookies and tracking technologies to enhance user experience and analyze website performance.
         </motion.p>
 
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.45 }}
+        >
+          Health Data (StrideEarn App)
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.46 }}
+        >
+          The StrideEarn app reads the following data from Android Health Connect: daily step count, workout distance, and exercise session records, including access while the app is running in the background. This data is used solely to calculate the reward points you earn for reaching your daily step goal and completing qualifying workouts.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.47 }}
+        >
+          This access is read-only — StrideEarn never writes to Health Connect, and your health data is never sold, shared with third parties, or shared with other users. Your resulting activity and points data is retained for as long as your account remains active, and is permanently deleted within 30 days of you deleting your account.
+        </motion.p>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
