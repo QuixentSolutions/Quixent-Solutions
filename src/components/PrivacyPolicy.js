@@ -49,7 +49,7 @@ function PrivacyPolicy() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.46 }}
         >
-          The StrideEarn app reads the following data from Android Health Connect: daily step count, workout distance, and exercise session records, including access while the app is running in the background. This data is used solely to calculate the reward points you earn for reaching your daily step goal and completing qualifying workouts.
+          The StrideEarn app reads the following data from Android Health Connect (and the equivalent Apple Health data on iOS): daily step count, exercise session duration (active minutes), and sleep session duration, including access while the app is running in the background. This data is used solely to calculate the reward points you earn for reaching your daily step goal, completing qualifying active minutes, and getting sufficient sleep.
         </motion.p>
 
         <motion.p
