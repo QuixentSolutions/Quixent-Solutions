@@ -1,10 +1,23 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useLocation, useNavigate } from "react-router-dom";
 import logo from "./quixent_updated_logo.png";
 import AuthModal from "./AuthModal";
 import ProductModal from "./ProductModal";
 
+const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "services", label: "Services" },
+  { id: "products", label: "Products" },
+  { id: "about", label: "About" },
+  { id: "recruitment", label: "Staffing" },
+  { id: "privacy", label: "Privacy Policy" },
+  { id: "contact", label: "Contact" },
+];
+
 function Header() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [showProductModal, setShowProductModal] = useState(false);
@@ -69,6 +82,7 @@ function Header() {
   }, [isNavOpen]);
 
   const scrollToTop = () => {
+    if (location.pathname !== "/") navigate("/");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -79,6 +93,21 @@ function Header() {
 
   const closeNav = () => {
     setIsNavOpen(false);
+  };
+
+  // Sections live on the home page. From any other route (e.g. a product
+  // page) go home first; ScrollToHash in App.js then scrolls to the section.
+  const goToSection = (id) => {
+    closeNav();
+    if (id === "home") {
+      scrollToTop();
+      return;
+    }
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`);
+      return;
+    }
+    document.querySelector(`#${id}`)?.scrollIntoView({ behavior: "smooth" });
   };
 
   // const openAuthModal = (mode, e) => {
@@ -155,124 +184,20 @@ function Header() {
 
           <nav className={isNavOpen ? "nav-open" : ""}>
             <ul className="nav-list">
-              <li className="nav-item">
-                <a
-                  href="/"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToTop();
-                    closeNav();
-                  }}
-                >
-                  Home
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  href="#services"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#services")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  Services
-                </a>
-              </li>
-              {/* <li className="nav-item">
-                <a
-                  href="#projects"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#projects")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  Our Projects
-                </a>
-              </li> */}
-              <li className="nav-item">
-                <a
-                  href="#about"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#about")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  About
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  href="#recruitment"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#recruitment")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  Staffing
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  href="#testimonials"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#testimonials")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  Testimonials
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  href="#privacy"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#privacy")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  Privacy Policy
-                </a>
-              </li>
-              <li className="nav-item">
-                <a
-                  href="#contact"
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#contact")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                    closeNav();
-                  }}
-                >
-                  Contact
-                </a>
-              </li>
+              {NAV_ITEMS.map(({ id, label }) => (
+                <li className="nav-item" key={id}>
+                  <a
+                    href={id === "home" ? "/" : `/#${id}`}
+                    className="nav-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      goToSection(id);
+                    }}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
             {/* Auth + Products buttons (stacked vertically) */}
             {/* <div className="auth-buttons-container">
