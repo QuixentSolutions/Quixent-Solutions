@@ -11,7 +11,8 @@ import Footer from "./components/Footer";
 import "./App.css";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import Recruitment from "./components/Recruitment";
-// import Projects from "./components/Projects";
+import Products from "./components/Products";
+import ProductDetail from "./components/ProductDetail";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function ScrollToHash() {
@@ -43,9 +44,9 @@ function App() {
               <div id="services">
                 <Services />
               </div>
-              {/* <div id="projects">
-              <Projects />
-            </div> */}
+              <div id="products">
+                <Products />
+              </div>
               <div id="about">
                 <About />
               </div>
@@ -66,6 +67,7 @@ function App() {
             </>
           }
         />
+        <Route path="/products/:slug" element={<ProductDetail />} />
       </Routes>
     </Router>
   );
