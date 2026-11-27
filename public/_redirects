@@ -1,3 +1,8 @@
+# Short links (must stay ABOVE the catch-all line below — Netlify uses the first match).
+# 302 (temporary) on purpose: phones don't cache it, so the target can be changed later.
+# New Shop Trichy Google review link — this URL is DLT-whitelisted for the review SMS.
+/newshoptrichy/reviews    https://g.page/r/CQk1xZI7xp6REBM/review    302!
+
 # Serve app for the main domain
 https://quixentsolutions.com/*    /index.html   200
 
