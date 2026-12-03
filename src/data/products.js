@@ -8,6 +8,11 @@
 // screens: phone screenshots (status bar cropped off). `bar` = the colour of
 // the top edge of that screenshot, so the drawn status bar blends in (default white).
 //
+// storeRedirect: true makes /products/<slug> work as a printed QR link. Opened
+// directly on a phone, it sends Android to `playStore` and iPhone/iPad to
+// `appStore` (see netlify/edge-functions/store-redirect.js). Desktops, and
+// clicks inside the site, still get the product page.
+//
 // To add a product: add an entry here and drop a square icon in
 // public/products/<slug>.png. No component changes needed.
 
@@ -175,6 +180,8 @@ const products = [
       "Players discover nearby sports turfs and book hourly slots; owners list and manage their venues.",
     icon: "/products/turfspot.png",
     playStore: `${PLAY}com.turfspot.app`,
+    appStore: "https://apps.apple.com/in/app/turfspot/id6813556865",
+    storeRedirect: true,
     screens: [
       { src: "/products/screens/turfspot/1.jpg", caption: "Discover turfs" },
       { src: "/products/screens/turfspot/2.jpg", caption: "Turf details" },
