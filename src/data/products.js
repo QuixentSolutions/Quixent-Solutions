@@ -45,6 +45,8 @@ const products = [
     icon: "/products/equalbalance.png",
     website: "https://equalbalance.in/",
     playStore: `${PLAY}com.quixentsolutions.taxdesk`,
+    appStore: "https://apps.apple.com/in/app/taxdesk/id6768902189",
+    storeRedirect: true,
   },
   {
     slug: "cooliego",
