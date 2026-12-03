@@ -31,6 +31,8 @@ const products = [
     icon: "/products/onezy.png",
     website: "https://onezy.net/",
     playStore: `${PLAY}com.identifier.confirmslot`,
+    appStore: "https://apps.apple.com/in/app/confirmslot/id6758349903",
+    storeRedirect: true,
   },
   {
     slug: "equalbalance",
