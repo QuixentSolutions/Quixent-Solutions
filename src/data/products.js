@@ -129,13 +129,14 @@ const products = [
       "Turns your daily steps into points you spend as vouchers at partner outlets.",
     icon: "/products/strideearn.png",
     playStore: `${PLAY}com.strideearn.app`,
+    storeRedirect: true, // Play Store only until the iOS app is live
     screens: [
       { src: "/products/screens/strideearn/1.jpg", caption: "Today’s steps", bar: "#df193c" },
       { src: "/products/screens/strideearn/2.jpg", caption: "Points & vouchers", bar: "#df193c" },
       { src: "/products/screens/strideearn/3.jpg", caption: "Redeem at outlets", bar: "#df193c" },
       { src: "/products/screens/strideearn/4.jpg", caption: "Simple phone login" },
     ],
-    platforms: ["Android", "iOS"],
+    platforms: ["Android"],
     overview: [
       "StrideEarn rewards people for staying active. It reads your daily steps from your phone's health app, turns them into points automatically, and lets you spend those points as vouchers at registered partner outlets.",
       "There's nothing to claim by hand. Walk, and the points land in your wallet. To redeem, generate a short-lived code at the counter and the outlet applies your voucher to the bill. Points are rewards, never cash.",
