@@ -11,6 +11,15 @@ const isDark = (hex = "#ffffff") => {
   return lum < 160;
 };
 
+// The path the browser first loaded (QR scan, shared link), captured before
+// any in-site navigation. Store redirects only apply to that first page.
+const landingPath = window.location.pathname.replace(/\/$/, "").toLowerCase();
+
+// iPads that request the desktop site send a Mac user agent, so the Netlify
+// edge function can't spot them; a touch-screen "Mac" is an iPad.
+const isDesktopModeIPad = () =>
+  /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+
 function PhoneMockup({ screen, alt, eager = false }) {
   const bar = screen.bar || "#ffffff";
   return (
@@ -42,8 +51,17 @@ function ProductDetail() {
   const { slug } = useParams();
   const product = getProduct(slug);
   const isExternal = product?.type === "external";
+  const ipadToStore =
+    product?.storeRedirect &&
+    product.appStore &&
+    landingPath === `/products/${product.slug}` &&
+    isDesktopModeIPad();
 
   useEffect(() => {
+    if (ipadToStore) {
+      window.location.replace(product.appStore);
+      return;
+    }
     if (isExternal) {
       // Products with their own website: send direct visitors there.
       window.location.replace(product.website);
@@ -54,10 +72,10 @@ function ProductDetail() {
     return () => {
       document.title = "Quixent Solutions";
     };
-  }, [product, isExternal]);
+  }, [product, isExternal, ipadToStore]);
 
   if (!product) return <Navigate to="/#products" replace />;
-  if (isExternal) return null;
+  if (isExternal || ipadToStore) return null;
 
   const others = products.filter((p) => p.slug !== product.slug);
 
@@ -90,6 +108,16 @@ function ProductDetail() {
                   className="pd-btn pd-btn-primary"
                 >
                   Get it on Google Play ↗
+                </a>
+              )}
+              {product.appStore && (
+                <a
+                  href={product.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pd-btn pd-btn-primary"
+                >
+                  Download on the App Store ↗
                 </a>
               )}
               <Link to="/#contact" className="pd-btn pd-btn-secondary">

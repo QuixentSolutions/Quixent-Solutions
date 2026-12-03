@@ -9,6 +9,18 @@ function ProductCard({ product, index }) {
 
   const body = (
     <>
+      {product.storeRedirect && (
+        <span
+          className="product-tile-qr"
+          title={`Scan to download ${product.name}`}
+        >
+          <img
+            src={`/products/qr/${product.slug}.svg`}
+            alt={`QR code to download ${product.name}`}
+            loading="lazy"
+          />
+        </span>
+      )}
       <div className="product-tile-icon">
         <img src={product.icon} alt={`${product.name} logo`} loading="lazy" />
       </div>
