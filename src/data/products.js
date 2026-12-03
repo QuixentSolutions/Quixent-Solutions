@@ -11,7 +11,8 @@
 // storeRedirect: true makes /products/<slug> work as a printed QR link. Opened
 // directly on a phone, it sends Android to `playStore` and iPhone/iPad to
 // `appStore` (see netlify/edge-functions/store-redirect.js). Desktops, and
-// clicks inside the site, still get the product page.
+// clicks inside the site, still get the product page. Its card also shows
+// public/products/qr/<slug>.svg, a QR code of that link.
 //
 // To add a product: add an entry here and drop a square icon in
 // public/products/<slug>.png. No component changes needed.
