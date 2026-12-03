@@ -31,6 +31,8 @@ const products = [
     icon: "/products/onezy.png",
     website: "https://onezy.net/",
     playStore: `${PLAY}com.identifier.confirmslot`,
+    appStore: "https://apps.apple.com/in/app/confirmslot/id6758349903",
+    storeRedirect: true,
   },
   {
     slug: "equalbalance",
@@ -43,6 +45,8 @@ const products = [
     icon: "/products/equalbalance.png",
     website: "https://equalbalance.in/",
     playStore: `${PLAY}com.quixentsolutions.taxdesk`,
+    appStore: "https://apps.apple.com/in/app/taxdesk/id6768902189",
+    storeRedirect: true,
   },
   {
     slug: "cooliego",
