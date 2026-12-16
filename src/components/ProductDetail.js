@@ -15,10 +15,24 @@ const isDark = (hex = "#ffffff") => {
 // any in-site navigation. Store redirects only apply to that first page.
 const landingPath = window.location.pathname.replace(/\/$/, "").toLowerCase();
 
-// iPads that request the desktop site send a Mac user agent, so the Netlify
-// edge function can't spot them; a touch-screen "Mac" is an iPad.
-const isDesktopModeIPad = () =>
-  /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+// Phones and tablets in "desktop site" mode hide their OS from the server, so
+// the Netlify edge function can't redirect them. The touch screen gives them
+// away in the browser:
+//   - iPads (and iPhones on "Request Desktop Website") claim to be a Mac.
+//   - Android in desktop mode (Samsung Fold/Tab unfolded and other large
+//     screens default to it, in Chrome and Samsung Internet) claims to be
+//     "X11; Linux x86_64" and drops the word "Android".
+// Real Macs and Linux PCs have no touch points; Chromebooks say "CrOS".
+const desktopModeStoreUrl = (product) => {
+  const ua = navigator.userAgent;
+  const touch = navigator.maxTouchPoints || 0;
+  if (!touch || /bot|crawl|spider/i.test(ua)) return null;
+  if (/Macintosh/.test(ua) && touch > 1) return product.appStore || null;
+  if (/Linux/.test(ua) && !/Android|CrOS/.test(ua)) {
+    return product.playStore || null;
+  }
+  return null;
+};
 
 function PhoneMockup({ screen, alt, eager = false }) {
   const bar = screen.bar || "#ffffff";
@@ -51,15 +65,14 @@ function ProductDetail() {
   const { slug } = useParams();
   const product = getProduct(slug);
   const isExternal = product?.type === "external";
-  const ipadToStore =
-    product?.storeRedirect &&
-    product.appStore &&
-    landingPath === `/products/${product.slug}` &&
-    isDesktopModeIPad();
+  const storeUrl =
+    product?.storeRedirect && landingPath === `/products/${product.slug}`
+      ? desktopModeStoreUrl(product)
+      : null;
 
   useEffect(() => {
-    if (ipadToStore) {
-      window.location.replace(product.appStore);
+    if (storeUrl) {
+      window.location.replace(storeUrl);
       return;
     }
     if (isExternal) {
@@ -72,10 +85,10 @@ function ProductDetail() {
     return () => {
       document.title = "Quixent Solutions";
     };
-  }, [product, isExternal, ipadToStore]);
+  }, [product, isExternal, storeUrl]);
 
   if (!product) return <Navigate to="/#products" replace />;
-  if (isExternal || ipadToStore) return null;
+  if (isExternal || storeUrl) return null;
 
   const others = products.filter((p) => p.slug !== product.slug);
 
